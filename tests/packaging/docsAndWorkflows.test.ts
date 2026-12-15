@@ -121,7 +121,7 @@ describe('M3b Open-Source Documentation & GitHub CI/Release Workflows', () => {
     const portableExe = `SCRENNER-Portable-${pkg.version}.exe`;
     const repoBaseUrl = (pkg.repository?.url ?? '').replace(/\.git$/, '');
 
-    expect(repoBaseUrl).toBe('https://github.com/screnner/screnner-studio');
+    expect(repoBaseUrl).toBe('https://github.com/hatim3310/screnner-studio');
     expect(readme).toContain(`${repoBaseUrl}/releases`);
     expect(readme).toContain(`${repoBaseUrl}/releases/latest`);
     expect(readme).toContain(setupExe);
@@ -316,7 +316,7 @@ describe('M3b Open-Source Documentation & GitHub CI/Release Workflows', () => {
 
     expect(contributing).toContain('24');
     expect(contributing).toContain('>=22.5.0');
-    expect(contributing).toContain('https://github.com/screnner/screnner-studio');
+    expect(contributing).toContain('https://github.com/hatim3310/screnner-studio');
     expect(contributing).toContain('npm ci');
     expect(contributing).toContain('npx playwright install chromium');
     expect(contributing).toContain('npm run typecheck');
@@ -338,7 +338,7 @@ describe('M3b Open-Source Documentation & GitHub CI/Release Workflows', () => {
     const security = readProjectFile('SECURITY.md');
 
     expect(security).toContain('1.0.x');
-    expect(security).toContain('https://github.com/screnner/screnner-studio/security/advisories/new');
+    expect(security).toContain('https://github.com/hatim3310/screnner-studio/security/advisories/new');
     expect(security).toContain('127.0.0.1');
     expect(security).toContain('hostHeaderGuard');
     expect(security).toContain('originGuard');

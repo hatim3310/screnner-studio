@@ -19,8 +19,8 @@ Please **do not** open public GitHub Issues for undisclosed security vulnerabili
 
 Instead, report vulnerabilities privately through GitHub Security Advisories:
 
-- **Open a Private Advisory:** [https://github.com/screnner/screnner-studio/security/advisories/new](https://github.com/screnner/screnner-studio/security/advisories/new)
-- **All Security Advisories:** [https://github.com/screnner/screnner-studio/security/advisories](https://github.com/screnner/screnner-studio/security/advisories)
+- **Open a Private Advisory:** [https://github.com/hatim3310/screnner-studio/security/advisories/new](https://github.com/hatim3310/screnner-studio/security/advisories/new)
+- **All Security Advisories:** [https://github.com/hatim3310/screnner-studio/security/advisories](https://github.com/hatim3310/screnner-studio/security/advisories)
 
 When submitting a report, please include:
 1. A clear description of the vulnerability and affected module(s) (`server/security/`, `electron/`, `server/engine/`, `client/`).

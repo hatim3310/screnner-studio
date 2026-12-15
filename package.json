@@ -7,11 +7,11 @@
   "author": "SCRENNER Contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/screnner/screnner-studio.git"
+    "url": "https://github.com/hatim3310/screnner-studio.git"
   },
-  "homepage": "https://github.com/screnner/screnner-studio#readme",
+  "homepage": "https://github.com/hatim3310/screnner-studio#readme",
   "bugs": {
-    "url": "https://github.com/screnner/screnner-studio/issues"
+    "url": "https://github.com/hatim3310/screnner-studio/issues"
   },
   "keywords": [
     "screenshot",

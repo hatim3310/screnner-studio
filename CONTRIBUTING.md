@@ -2,10 +2,10 @@
 
 Thank you for contributing to **SCRENNER**. This guide covers local setup, engineering and security standards, accessibility expectations, and the verification checklist required before opening a pull request.
 
-- **Repository:** [https://github.com/screnner/screnner-studio](https://github.com/screnner/screnner-studio)
-- **Issues:** [https://github.com/screnner/screnner-studio/issues](https://github.com/screnner/screnner-studio/issues)
-- **Releases:** [https://github.com/screnner/screnner-studio/releases](https://github.com/screnner/screnner-studio/releases)
-- **Security Advisories:** [https://github.com/screnner/screnner-studio/security/advisories](https://github.com/screnner/screnner-studio/security/advisories)
+- **Repository:** [https://github.com/hatim3310/screnner-studio](https://github.com/hatim3310/screnner-studio)
+- **Issues:** [https://github.com/hatim3310/screnner-studio/issues](https://github.com/hatim3310/screnner-studio/issues)
+- **Releases:** [https://github.com/hatim3310/screnner-studio/releases](https://github.com/hatim3310/screnner-studio/releases)
+- **Security Advisories:** [https://github.com/hatim3310/screnner-studio/security/advisories](https://github.com/hatim3310/screnner-studio/security/advisories)
 
 ---
 
@@ -19,7 +19,7 @@ Thank you for contributing to **SCRENNER**. This guide covers local setup, engin
 ### Bootstrap Locally
 
 ```bash
-git clone https://github.com/screnner/screnner-studio.git
+git clone https://github.com/hatim3310/screnner-studio.git
 cd screnner-studio
 npm ci
 npx playwright install chromium

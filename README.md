@@ -5,9 +5,9 @@
 <br />
 <br />
 
-[![Release](https://img.shields.io/github/v/release/screnner/screnner-studio?style=flat-square&color=FF4D00&label=Release)](https://github.com/screnner/screnner-studio/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/screnner/screnner-studio/ci.yml?style=flat-square&label=CI)](https://github.com/screnner/screnner-studio/actions/workflows/ci.yml)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(.exe)-141619?style=flat-square&labelColor=272B33)](https://github.com/screnner/screnner-studio/releases/latest)
+[![Release](https://img.shields.io/github/v/release/hatim3310/screnner-studio?style=flat-square&color=FF4D00&label=Release)](https://github.com/hatim3310/screnner-studio/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/hatim3310/screnner-studio/ci.yml?style=flat-square&label=CI)](https://github.com/hatim3310/screnner-studio/actions/workflows/ci.yml)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(.exe)-141619?style=flat-square&labelColor=272B33)](https://github.com/hatim3310/screnner-studio/releases/latest)
 [![Node](https://img.shields.io/badge/Node.js-%3E%3D22.5.0%20(24%20LTS)-141619?style=flat-square&labelColor=272B33)](https://nodejs.org/)
 [![License](https://img.shields.io/badge/License-MIT-16A34A?style=flat-square&labelColor=272B33)](LICENSE)
 
@@ -51,8 +51,8 @@ Most screenshot tools upload your URLs to remote cloud servers, struggle with lo
 
 End users do **not** need Node.js, Git, or developer tools. Download the latest signed-checksum Windows release directly from GitHub:
 
-- **Latest Release:** [https://github.com/screnner/screnner-studio/releases/latest](https://github.com/screnner/screnner-studio/releases/latest)
-- **All Releases:** [https://github.com/screnner/screnner-studio/releases](https://github.com/screnner/screnner-studio/releases)
+- **Latest Release:** [https://github.com/hatim3310/screnner-studio/releases/latest](https://github.com/hatim3310/screnner-studio/releases/latest)
+- **All Releases:** [https://github.com/hatim3310/screnner-studio/releases](https://github.com/hatim3310/screnner-studio/releases)
 
 | Package | Best For | Details |
 | :--- | :--- | :--- |
@@ -199,7 +199,7 @@ For the full threat model and vulnerability disclosure policy, see [SECURITY.md]
 ### Clone, Install &amp; Run Locally
 
 ```bash
-git clone https://github.com/screnner/screnner-studio.git
+git clone https://github.com/hatim3310/screnner-studio.git
 cd screnner-studio
 npm ci
 npx playwright install chromium
