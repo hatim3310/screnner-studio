@@ -16,6 +16,7 @@
     "@fontsource-variable/inter-tight": "^5.2.5",
     "@fontsource-variable/jetbrains-mono": "^5.2.5",
     "@gsap/react": "^2.1.2",
+    "@vercel/analytics": "^2.0.1",
     "gsap": "^3.13.0",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",

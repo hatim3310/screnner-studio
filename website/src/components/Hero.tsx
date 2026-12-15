@@ -4,77 +4,37 @@ import { MOTION_OK, gsap, useGSAP } from '../lib/gsap';
 
 const SPECS = ['iPhone Fold ready', '27+ viewports', '4x master DPI', 'Zero-trust, local'] as const;
 
-/** Solid-surface composition of three captured screens with a looping "shutter" cycle. */
-function CaptureStage() {
+/** Static editorial photography diptych — real studio hardware visuals, zero fake UI or flash. */
+function HeroGallery() {
   return (
-    <div className="relative mx-auto aspect-[640/470] w-full max-w-[640px]" data-stage>
-      {/* Desktop frame */}
-      <div
-        data-float="14"
-        className="absolute left-0 top-0 h-[76%] w-[88%] overflow-hidden border border-line-strong bg-surface"
-      >
-        <div className="flex h-7 items-center gap-1.5 border-b border-line bg-raised px-3">
-          <span className="h-2 w-2 bg-signal" />
-          <span className="h-2 w-2 bg-line-strong" />
-          <span className="h-2 w-2 bg-line-strong" />
-          <span className="ml-auto font-mono text-[9px] tracking-wider text-mute">DESKTOP 4K / 3840x2160</span>
-        </div>
-        <div className="relative h-[calc(100%-1.75rem)] w-full overflow-hidden bg-ink">
-          <img
-            src="./hero-desktop.jpg"
-            alt="Desktop 4K dark studio website capture preview"
-            decoding="async"
-            fetchPriority="high"
-            className="h-full w-full object-cover object-center"
-          />
-        </div>
-        <div data-brackets className="pointer-events-none absolute inset-2" aria-hidden="true">
-          <span className="absolute left-0 top-0 h-4 w-4 border-l-2 border-t-2 border-signal" />
-          <span className="absolute right-0 top-0 h-4 w-4 border-r-2 border-t-2 border-signal" />
-          <span className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-signal" />
-          <span className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-signal" />
-        </div>
-        <div data-flash className="pointer-events-none absolute inset-0 bg-paper opacity-0" aria-hidden="true" />
-      </div>
-
-      {/* iPhone Fold unfolded frame */}
-      <div
-        data-float="26"
-        className="absolute bottom-0 right-0 aspect-[13/14] w-[44%] border-2 border-signal bg-ink"
-      >
-        <div className="relative h-full w-full overflow-hidden">
-          <img
-            src="./hero-fold.jpg"
-            alt="iPhone Fold dual-pane responsive capture preview"
-            decoding="async"
-            fetchPriority="high"
-            className="h-full w-full object-cover object-center"
-          />
-          <div className="pointer-events-none absolute inset-y-0 left-1/2 border-l-2 border-dashed border-signal" aria-hidden="true" />
-        </div>
-        <span className="absolute -bottom-6 left-0 font-mono text-[9px] tracking-wider text-ink lg:text-mute">
-          IPHONE FOLD 780x844 @3x
-        </span>
-      </div>
-
-      {/* Phone frame */}
-      <div
-        data-float="38"
-        className="absolute bottom-[8%] left-[-3%] aspect-[9/19.5] w-[16%] overflow-hidden border border-paper bg-ink"
-      >
+    <div className="mx-auto grid w-full max-w-[660px] grid-cols-1 gap-4 sm:grid-cols-[1.35fr_1fr] sm:items-end" data-stage>
+      <figure className="overflow-hidden border border-line-strong bg-surface">
         <img
-          src="./hero-mobile.jpg"
-          alt="Smartphone 9:16 high-DPI mobile capture preview"
+          src="./hero-studio.jpg"
+          alt="Space-black anodized aluminum laptop and prime camera lens on a dark slate studio plinth under warm signal orange lighting"
           decoding="async"
           fetchPriority="high"
-          className="h-full w-full object-cover object-top"
+          className="block aspect-[4/3] w-full object-cover"
         />
-      </div>
+        <figcaption className="flex items-center justify-between border-t border-line bg-ink px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
+          <span>Desktop &amp; 4K Studio</span>
+          <span className="text-signal">Up to 4x DPI</span>
+        </figcaption>
+      </figure>
 
-      {/* Shutter readout */}
-      <div className="absolute -top-3 right-0 border border-line-strong bg-ink px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-paper">
-        CAPTURED <span data-count className="text-signal">01</span>/27
-      </div>
+      <figure className="overflow-hidden border border-line-strong bg-surface">
+        <img
+          src="./hero-fold-photo.jpg"
+          alt="Matte-black foldable smartphone standing unfolded on an obsidian stone pedestal illuminated by signal orange rim lighting"
+          decoding="async"
+          fetchPriority="high"
+          className="block aspect-[3/4] w-full object-cover"
+        />
+        <figcaption className="flex items-center justify-between border-t border-line bg-ink px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
+          <span>Foldable Ready</span>
+          <span className="text-signal">iPhone Fold</span>
+        </figcaption>
+      </figure>
     </div>
   );
 }
@@ -89,7 +49,6 @@ export function Hero() {
       const mm = gsap.matchMedia();
 
       mm.add(MOTION_OK, () => {
-        // Headline: masked line reveal.
         gsap.from('[data-line] > span', {
           yPercent: 115,
           duration: 1,
@@ -102,50 +61,16 @@ export function Hero() {
           duration: 0.8,
           ease: 'power3.out',
           stagger: 0.08,
-          delay: 0.45,
+          delay: 0.4,
         });
-        gsap.from('[data-stage] > div', {
-          y: 40,
+        gsap.from('[data-stage] > figure', {
+          y: 28,
           opacity: 0,
-          duration: 0.9,
+          duration: 0.85,
           ease: 'power3.out',
-          stagger: 0.12,
-          delay: 0.35,
+          stagger: 0.14,
+          delay: 0.3,
         });
-
-        // Shutter loop: brackets tighten, a short flash, the counter ticks.
-        const counter = el.querySelector<HTMLElement>('[data-count]');
-        let shots = 0;
-        const loop = gsap.timeline({ repeat: -1, repeatDelay: 2.4, delay: 1.6 });
-        loop
-          .fromTo('[data-brackets]', { scale: 1.1, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'power3.out' })
-          .to('[data-flash]', { opacity: 0.85, duration: 0.06 })
-          .to('[data-flash]', { opacity: 0, duration: 0.4, ease: 'power2.out' })
-          .add(() => {
-            shots = (shots % 27) + 1;
-            if (counter) counter.textContent = String(shots).padStart(2, '0');
-          }, '<')
-          .to('[data-brackets]', { opacity: 0, duration: 0.3 }, '+=0.9');
-      });
-
-      // Pointer parallax on fine-pointer devices only.
-      mm.add(`${MOTION_OK} and (hover: hover) and (pointer: fine)`, () => {
-        const layers = gsap.utils.toArray<HTMLElement>('[data-float]');
-        const movers = layers.map((layer) => ({
-          x: gsap.quickTo(layer, 'x', { duration: 0.8, ease: 'power3.out' }),
-          y: gsap.quickTo(layer, 'y', { duration: 0.8, ease: 'power3.out' }),
-          depth: Number(layer.dataset.float ?? 0),
-        }));
-        const onMove = (e: PointerEvent) => {
-          const nx = e.clientX / window.innerWidth - 0.5;
-          const ny = e.clientY / window.innerHeight - 0.5;
-          movers.forEach((m) => {
-            m.x(-nx * m.depth);
-            m.y(-ny * m.depth);
-          });
-        };
-        el.addEventListener('pointermove', onMove);
-        return () => el.removeEventListener('pointermove', onMove);
       });
 
       return () => mm.revert();
@@ -155,10 +80,10 @@ export function Hero() {
 
   return (
     <section id="top" ref={root} className="relative overflow-hidden bg-ink">
-      {/* Solid signal-orange block, the poster-style anchor of the page (large screens) */}
-      <div aria-hidden="true" className="absolute bottom-0 left-0 hidden h-[64%] w-[58%] bg-signal lg:block" />
+      {/* Solid signal-orange architectural anchor on large screens */}
+      <div aria-hidden="true" className="absolute bottom-0 left-0 hidden h-[64%] w-[56%] bg-signal lg:block" />
 
-      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:grid lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:grid lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1fr_1.05fr] lg:gap-10">
         <div className="flex flex-col lg:justify-between">
           <div className="pt-8">
             <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-mute">
@@ -166,7 +91,7 @@ export function Hero() {
               <span>MIT / v1.0</span>
             </div>
 
-            <h1 className="display mt-8 text-[clamp(3.4rem,10.5vw,10rem)] text-paper">
+            <h1 className="display mt-8 text-[clamp(3.4rem,10vw,9.5rem)] text-paper">
               <span data-line className="block overflow-hidden pb-[0.06em]">
                 <span className="block">Capture</span>
               </span>
@@ -204,11 +129,10 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="-mx-5 bg-signal px-5 pb-14 pt-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:self-center lg:bg-transparent lg:px-0 lg:py-0">
-          <CaptureStage />
+        <div className="-mx-5 bg-signal px-5 pb-14 pt-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:self-center lg:bg-transparent lg:px-0 lg:py-10">
+          <HeroGallery />
         </div>
       </div>
     </section>
   );
 }
-
