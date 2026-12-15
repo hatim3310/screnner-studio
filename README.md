@@ -19,7 +19,7 @@
 <p align="center">
   <a href="#download-and-install-on-windows-no-nodejs-required"><strong>Download Windows .exe</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://hatim3310.github.io/screnner-studio/">Website</a>
+  <a href="https://screnner-studio.vercel.app">Website</a>
   &nbsp;&middot;&nbsp;
   <a href="#core-features">Features</a>
   &nbsp;&middot;&nbsp;
