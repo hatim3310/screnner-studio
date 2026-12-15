@@ -1,6 +1,6 @@
-<div align="center">
+﻿<div align="center">
 
-<img src="docs/github-banner.svg" alt="SCRENNER — High-Resolution Responsive Capture Studio" width="100%" />
+<img src="docs/github-banner.svg" alt="SCRENNER â€” High-Resolution Responsive Capture Studio" width="100%" />
 
 <br />
 <br />
@@ -13,11 +13,13 @@
 
 <p align="center">
   <strong>Open-source, zero-trust, local-first responsive web screenshot &amp; viewport capture studio.</strong><br />
-  Capture public websites or local dev servers across 27+ responsive &amp; foldable screens — including <strong>iPhone Fold</strong> — at up to <strong>4x Master DPI</strong>, with interactive DOM region selection, multi-page site crawling, and one-click ZIP bundles.
+  Capture public websites or local dev servers across 27+ responsive &amp; foldable screens â€” including <strong>iPhone Fold</strong> â€” at up to <strong>4x Master DPI</strong>, with interactive DOM region selection, multi-page site crawling, and one-click ZIP bundles.
 </p>
 
 <p align="center">
   <a href="#download-and-install-on-windows-no-nodejs-required"><strong>Download Windows .exe</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://hatim3310.github.io/screnner-studio/">Website</a>
   &nbsp;&middot;&nbsp;
   <a href="#core-features">Features</a>
   &nbsp;&middot;&nbsp;
@@ -41,7 +43,7 @@ Most screenshot tools upload your URLs to remote cloud servers, struggle with lo
 | Pillar | What You Get |
 | :--- | :--- |
 | **Zero Cloud, 100% Local-First** | Built with Electron, React 19, Express, Playwright, and built-in `node:sqlite`. Your URLs, screenshots, custom presets, and logs never leave your PC. |
-| **Every Screen, Including Foldables** | **27 built-in presets across 6 categories** — from 320px stress tests and **iPhone Fold (Unfolded &amp; Cover)** to 4K UHD monitors and Social/TV formats — plus unlimited custom SQLite screens. |
+| **Every Screen, Including Foldables** | **27 built-in presets across 6 categories** â€” from 320px stress tests and **iPhone Fold (Unfolded &amp; Cover)** to 4K UHD monitors and Social/TV formats â€” plus unlimited custom SQLite screens. |
 | **Whole Site or Exact Region** | Capture above-the-fold viewports, full scrolling pages, individual DOM elements (`DOM Snap`), freehand pixel crops (`Free Crop`), or entire multi-page same-origin sites in one batch. |
 | **Zero-Trust Security by Default** | Loopback-only (`127.0.0.1`) server isolation, DNS-pinned SSRF firewall, explicit opt-in **Localhost Mode**, hardened Electron preload/sandbox, and SHA-256 integrity hashing on every asset. |
 
@@ -61,7 +63,7 @@ End users do **not** need Node.js, Git, or developer tools. Download the latest 
 
 ### First Launch & Local-First Storage
 
-- **Automatic In-Memory Unlock:** The Windows `.exe` starts an isolated loopback server (`127.0.0.1` on an ephemeral port) and unlocks your desktop window automatically using an in-memory bootstrap handoff — no manual token entry required.
+- **Automatic In-Memory Unlock:** The Windows `.exe` starts an isolated loopback server (`127.0.0.1` on an ephemeral port) and unlocks your desktop window automatically using an in-memory bootstrap handoff â€” no manual token entry required.
 - **Local Data Directory:** Captures, SQLite history (`screnner.db`), custom device presets, and security audit logs stay private on your PC in `%LOCALAPPDATA%\SCRENNER`.
 - **Automatic Browser Resolution:** Uses the bundled headless Chromium runtime first and automatically resolves installed Windows browsers (Microsoft Edge, EdgeCore, or Google Chrome) if needed.
 
@@ -101,10 +103,10 @@ Because SCRENNER is distributed as an unsigned open-source Windows binary withou
 
 - **Output Formats:** Lossless `png`, high-efficiency `webp`, `jpeg`, and vector `pdf`.
 - **Capture Modes:**
-  - `viewport` — Pixel-exact above-the-fold capture.
-  - `fullpage` — Smooth auto-scroll capture that triggers lazy-loaded assets.
-  - `selector` — Isolate any CSS selector with configurable outer padding.
-  - `clip` — Capture an exact `(x, y, width, height)` pixel rectangle.
+  - `viewport` â€” Pixel-exact above-the-fold capture.
+  - `fullpage` â€” Smooth auto-scroll capture that triggers lazy-loaded assets.
+  - `selector` â€” Isolate any CSS selector with configurable outer padding.
+  - `clip` â€” Capture an exact `(x, y, width, height)` pixel rectangle.
 - **Studio Rendering Controls:** `1x-4x` DPI scaling, global or per-device Portrait/Landscape orientation, Light / Dark / No-Preference color scheme emulation, reduced-motion toggle, tracker blocking, and optional **Architectural Studio Framing** with **Foldable Hinge Crease Guides**.
 
 ### 3. Interactive Region Picker (`DOM Snap` &amp; `Free Crop`)
@@ -138,7 +140,7 @@ SCRENNER ships with **27 built-in device presets across 6 categories**, **4 one-
 
 | Category | Count | Included Presets |
 | :--- | :---: | :--- |
-| **Foldables** | 6 | **iPhone Fold Unfolded** (`780x844`), **iPhone Fold Cover** (`390x844`), Galaxy Z Fold 6 (Unfolded &amp; Cover), Galaxy Z Flip 6 (horizontal hinge), Pixel 9 Pro Fold — with optional hinge crease guide |
+| **Foldables** | 6 | **iPhone Fold Unfolded** (`780x844`), **iPhone Fold Cover** (`390x844`), Galaxy Z Fold 6 (Unfolded &amp; Cover), Galaxy Z Flip 6 (horizontal hinge), Pixel 9 Pro Fold â€” with optional hinge crease guide |
 | **Smartphones** | 5 | Mobile Small (`320px`), iPhone SE, iPhone 16, iPhone 16 Pro Max, Galaxy S25 Ultra |
 | **Tablets** | 4 | iPad Mini, iPad Air 11", iPad Pro 13", Surface Pro 11 |
 | **Laptops** | 4 | MacBook Air 13", Laptop HD 1366, MacBook Pro 14", MacBook Pro 16" |
@@ -146,10 +148,10 @@ SCRENNER ships with **27 built-in device presets across 6 categories**, **4 one-
 | **TV &amp; Social** | 4 | Smart TV 4K, Open Graph Card (`1200x630`), Social Story (`9:16`), Social Post (`4:5`) |
 
 **Curated 1-Click Device Packs (4):**
-- `core-responsive` — Essential mobile, foldable, tablet, and desktop breakpoints.
-- `foldable-suite` — Complete foldable cover + unfolded test suite (iPhone Fold, Galaxy Z Fold 6, Pixel 9 Pro Fold).
-- `all-breakpoints` — Full responsive sweep from `320px` compact mobile up to `4K UHD`.
-- `social-showcase` — Desktop hero + Open Graph, Story `9:16`, and Portrait Post `4:5`.
+- `core-responsive` â€” Essential mobile, foldable, tablet, and desktop breakpoints.
+- `foldable-suite` â€” Complete foldable cover + unfolded test suite (iPhone Fold, Galaxy Z Fold 6, Pixel 9 Pro Fold).
+- `all-breakpoints` â€” Full responsive sweep from `320px` compact mobile up to `4K UHD`.
+- `social-showcase` â€” Desktop hero + Open Graph, Story `9:16`, and Portrait Post `4:5`.
 
 ---
 
@@ -169,7 +171,7 @@ flowchart LR
 | :--- | :--- |
 | **Loopback &amp; Origin Isolation** | Binds strictly to `127.0.0.1`; validates `Host`, `Origin`, and `Sec-Fetch-Site` headers to defeat DNS rebinding and cross-site probing. |
 | **Session &amp; CSRF Defense** | `HttpOnly; SameSite=Strict` cookies + constant-time (`timingSafeEqual`) `X-CSRF-Token` verification on every state mutation. |
-| **DNS-Pinned SSRF Firewall** | Blocks `file://`, `javascript:`, `ftp://`, `data:`, credentials-in-URL, RFC1918 private LANs, cloud metadata (`169.254.169.254`, `fd00:ec2::254`, `metadata.google.internal`), IPv4-mapped IPv6 bypasses, and redirects — across both initial requests and Playwright sub-requests. |
+| **DNS-Pinned SSRF Firewall** | Blocks `file://`, `javascript:`, `ftp://`, `data:`, credentials-in-URL, RFC1918 private LANs, cloud metadata (`169.254.169.254`, `fd00:ec2::254`, `metadata.google.internal`), IPv4-mapped IPv6 bypasses, and redirects â€” across both initial requests and Playwright sub-requests. |
 | **Electron Desktop Hardening** | `contextIsolation: true`, `sandbox: true`, `nodeIntegration: false`, `webSecurity: true`, and strict permission/navigation denial. |
 | **Storage Integrity** | Strict UUIDv4 file naming (`SAFE_FILENAME_REGEX`) preventing path traversal, plus SHA-256 hashing and zero-dependency ZIP assembly (`fflate`). |
 
@@ -263,7 +265,7 @@ SCRENNER is built to be transparent, hackable, and easy to extend by contributor
 | [ARCHITECTURE.md](ARCHITECTURE.md) | System boundaries, zero-trust security architecture, browser discovery, and contributor upgrade guide |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Prerequisites, development workflow, coding &amp; accessibility standards, and pull request checklist |
 | [SECURITY.md](SECURITY.md) | Threat model, SSRF/Electron hardening controls, release checksum verification, and vulnerability reporting |
-| [LICENSE](LICENSE) | MIT License — free to use, audit, modify, and distribute |
+| [LICENSE](LICENSE) | MIT License â€” free to use, audit, modify, and distribute |
 
 ---
 
