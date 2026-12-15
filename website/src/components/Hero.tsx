@@ -11,7 +11,7 @@ function CaptureStage() {
       {/* Desktop frame */}
       <div
         data-float="14"
-        className="absolute left-0 top-0 h-[76%] w-[88%] border border-line-strong bg-surface"
+        className="absolute left-0 top-0 h-[76%] w-[88%] overflow-hidden border border-line-strong bg-surface"
       >
         <div className="flex h-7 items-center gap-1.5 border-b border-line bg-raised px-3">
           <span className="h-2 w-2 bg-signal" />
@@ -19,14 +19,14 @@ function CaptureStage() {
           <span className="h-2 w-2 bg-line-strong" />
           <span className="ml-auto font-mono text-[9px] tracking-wider text-mute">DESKTOP 4K / 3840x2160</span>
         </div>
-        <div className="grid h-[calc(100%-1.75rem)] grid-cols-[1.4fr_1fr] gap-3 p-4">
-          <div className="space-y-2.5">
-            <div className="h-4 w-3/5 bg-raised" />
-            <div className="h-2 w-full bg-raised" />
-            <div className="h-2 w-5/6 bg-raised" />
-            <div className="mt-4 h-7 w-24 bg-signal" />
-          </div>
-          <div className="border border-line bg-raised" />
+        <div className="relative h-[calc(100%-1.75rem)] w-full overflow-hidden bg-ink">
+          <img
+            src="./hero-desktop.jpg"
+            alt="Desktop 4K dark studio website capture preview"
+            decoding="async"
+            fetchPriority="high"
+            className="h-full w-full object-cover object-center"
+          />
         </div>
         <div data-brackets className="pointer-events-none absolute inset-2" aria-hidden="true">
           <span className="absolute left-0 top-0 h-4 w-4 border-l-2 border-t-2 border-signal" />
@@ -42,18 +42,15 @@ function CaptureStage() {
         data-float="26"
         className="absolute bottom-0 right-0 aspect-[13/14] w-[44%] border-2 border-signal bg-ink"
       >
-        <div className="absolute inset-y-0 left-1/2 border-l border-dashed border-signal" aria-hidden="true" />
-        <div className="grid h-full grid-cols-2 gap-2 p-3">
-          <div className="space-y-2">
-            <div className="h-2 w-3/4 bg-raised" />
-            <div className="aspect-square border border-line bg-surface" />
-            <div className="h-2 w-full bg-raised" />
-          </div>
-          <div className="space-y-2">
-            <div className="h-2 w-2/3 bg-raised" />
-            <div className="aspect-square border border-line bg-surface" />
-            <div className="h-5 w-full bg-signal" />
-          </div>
+        <div className="relative h-full w-full overflow-hidden">
+          <img
+            src="./hero-fold.jpg"
+            alt="iPhone Fold dual-pane responsive capture preview"
+            decoding="async"
+            fetchPriority="high"
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="pointer-events-none absolute inset-y-0 left-1/2 border-l-2 border-dashed border-signal" aria-hidden="true" />
         </div>
         <span className="absolute -bottom-6 left-0 font-mono text-[9px] tracking-wider text-ink lg:text-mute">
           IPHONE FOLD 780x844 @3x
@@ -63,15 +60,15 @@ function CaptureStage() {
       {/* Phone frame */}
       <div
         data-float="38"
-        className="absolute bottom-[8%] left-[-3%] aspect-[9/19.5] w-[15%] border border-paper bg-ink"
+        className="absolute bottom-[8%] left-[-3%] aspect-[9/19.5] w-[16%] overflow-hidden border border-paper bg-ink"
       >
-        <div className="mx-auto mt-1.5 h-1 w-1/3 bg-line-strong" />
-        <div className="m-1.5 mt-2 space-y-1.5">
-          <div className="aspect-[4/3] border border-line bg-surface" />
-          <div className="h-1.5 bg-raised" />
-          <div className="h-1.5 w-2/3 bg-raised" />
-          <div className="h-3 w-1/2 bg-signal" />
-        </div>
+        <img
+          src="./hero-mobile.jpg"
+          alt="Smartphone 9:16 high-DPI mobile capture preview"
+          decoding="async"
+          fetchPriority="high"
+          className="h-full w-full object-cover object-top"
+        />
       </div>
 
       {/* Shutter readout */}
