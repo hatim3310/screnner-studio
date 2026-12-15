@@ -1,0 +1,15 @@
+node_modules/
+dist-client/
+dist-server/
+dist-electron/
+release/
+packaging/playwright-browsers/
+.screnner/
+.env
+.env.*
+*.log
+*.tsbuildinfo
+coverage/
+.playwright-e2e/
+test-results/
+playwright-report/

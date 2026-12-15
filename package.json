@@ -1,0 +1,88 @@
+{
+  "name": "screnner-studio",
+  "version": "1.0.0",
+  "description": "SCRENNER — Secure, high-resolution responsive web screenshot & viewport capture studio for Windows and desktop.",
+  "main": "dist-electron/main.js",
+  "license": "MIT",
+  "author": "SCRENNER Contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/screnner/screnner-studio.git"
+  },
+  "homepage": "https://github.com/screnner/screnner-studio#readme",
+  "bugs": {
+    "url": "https://github.com/screnner/screnner-studio/issues"
+  },
+  "keywords": [
+    "screenshot",
+    "viewport",
+    "responsive",
+    "playwright",
+    "electron",
+    "windows",
+    "capture",
+    "foldable",
+    "screnner"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,client -c yellow,cyan \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:client": "vite",
+    "build": "npm run build:client && npm run build:server && npm run build:electron",
+    "build:client": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "electron:compile": "npm run build:electron",
+    "start": "node dist-server/server/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "lint": "eslint server client shared electron scripts tests",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepackage:win": "npm run build && node scripts/prepare-browser-runtime.mjs",
+    "package:win": "node scripts/package-win.mjs",
+    "smoke:exe": "node scripts/smoke-exe.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "fflate": "^0.8.4",
+    "gsap": "^3.12.7",
+    "lucide-react": "^0.475.0",
+    "playwright": "^1.66.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/supertest": "^6.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.20.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.15.0",
+    "supertest": "^7.0.0",
+    "tailwindcss": "^4.0.9",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.1",
+    "vite": "^6.1.1",
+    "vitest": "^5.1.2",
+    "electron": "^45.7.0",
+    "electron-builder": "27.0.0-alpha.17"
+  },
+  "overrides": {
+    "tar": "^8.1.8"
+  }
+}

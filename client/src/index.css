@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-base: #0d0e10;
+  --bg-surface: #141619;
+  --bg-elevated: #1b1e23;
+  --bg-hover: #23272e;
+  --border-subtle: #272b33;
+  --border-strong: #697285;
+  --text-primary: #f4f5f7;
+  --text-secondary: #b0b7c3;
+  --text-muted: #8b94a4;
+  --accent: #ff4d00;
+  --accent-hover: #ff621f;
+  --accent-ink: #0d0e10;
+  --status-safe: #22c55e;
+  --status-success: #22c55e;
+  --status-warn: #f59e0b;
+  --status-warning: #f59e0b;
+  --status-danger: #f87171;
+  --canvas-grid: #191c21;
+}
+
+[data-theme="light"] {
+  --bg-base: #f4f3ef;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eceae3;
+  --bg-hover: #e2dfd6;
+  --border-subtle: #d4d0c5;
+  --border-strong: #7d786c;
+  --text-primary: #121316;
+  --text-secondary: #4a4f5a;
+  --text-muted: #575c67;
+  --accent: #b82f00;
+  --accent-hover: #9a2700;
+  --accent-ink: #ffffff;
+  --status-safe: #146c35;
+  --status-success: #146c35;
+  --status-warn: #964306;
+  --status-warning: #964306;
+  --status-danger: #b91c1c;
+  --canvas-grid: #e7e4dc;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+}
+
+.font-mono-tech {
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+
+.canvas-drafting-grid {
+  background-color: var(--bg-base);
+  background-image:
+    linear-gradient(to right, var(--canvas-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--canvas-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.studio-container {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

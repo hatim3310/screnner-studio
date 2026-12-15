@@ -1,0 +1,106 @@
+name: Release Windows
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    name: Build & Release Windows Executables
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Verify release tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $pkg = Get-Content -Raw -Path package.json | ConvertFrom-Json
+          $expectedTag = "refs/tags/v$($pkg.version)"
+          if ($env:GITHUB_REF -ne $expectedTag) {
+            throw "Git tag '$($env:GITHUB_REF)' does not match package.json version tag '$expectedTag'."
+          }
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+
+      - name: Security audit (high and critical)
+        run: npm audit --audit-level=high
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Prepackage Windows bundles and Chromium runtime
+        run: npm run prepackage:win
+
+      - name: Run test suite
+        run: npm test
+
+      - name: Package Windows installers and portable executable
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run package:win
+
+      - name: Run Windows executable smoke verification
+        run: npm run smoke:exe
+
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $files = @(
+            Get-ChildItem -Path release -Filter "SCRENNER-Setup-*.exe" | Where-Object { $_.Extension -eq '.exe' } | Sort-Object Name
+            Get-ChildItem -Path release -Filter "SCRENNER-Portable-*.exe" | Where-Object { $_.Extension -eq '.exe' } | Sort-Object Name
+            Get-ChildItem -Path release -Filter "SCRENNER-Setup-*.exe.blockmap" | Sort-Object Name
+            Get-ChildItem -Path release -Filter "latest.yml" | Sort-Object Name
+          )
+          if ($files.Count -lt 4) {
+            throw "Expected Setup .exe, Portable .exe, Setup blockmap, and latest.yml in release/."
+          }
+          $lines = foreach ($file in $files) {
+            $hash = (Get-FileHash -Path $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($file.Name)"
+          }
+          [System.IO.File]::WriteAllLines((Join-Path (Resolve-Path release) "SHA256SUMS.txt"), $lines, (New-Object System.Text.UTF8Encoding($false)))
+
+      - name: Upload Windows build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: screnner-windows-release
+          if-no-files-found: error
+          path: |
+            release/SCRENNER-Setup-*.exe
+            release/SCRENNER-Portable-*.exe
+            release/SCRENNER-Setup-*.exe.blockmap
+            release/latest.yml
+            release/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release/SCRENNER-Setup-*.exe
+            release/SCRENNER-Portable-*.exe
+            release/SCRENNER-Setup-*.exe.blockmap
+            release/latest.yml
+            release/SHA256SUMS.txt

@@ -1,0 +1,50 @@
+appId: com.screnner.studio
+productName: SCRENNER
+executableName: SCRENNER
+copyright: Copyright (c) 2026 SCRENNER Contributors
+directories:
+  output: release
+  buildResources: packaging
+asar:
+  unpack:
+    - node_modules/playwright/**/*
+    - node_modules/playwright-core/**/*
+nativeModules:
+  npmRebuild: false
+fileOptions:
+  files:
+    - dist-electron/**/*
+    - dist-server/**/*
+    - dist-client/**/*
+    - package.json
+  extraResources:
+    - from: packaging/playwright-browsers
+      to: playwright-browsers
+    - from: packaging/icons/icon.ico
+      to: icon.ico
+forceCodeSigning: false
+updateManifest: false
+win:
+  icon: packaging/icons/icon.ico
+  sign: false
+  verifyUpdateCodeSignature: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  artifactName: SCRENNER-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: SCRENNER Studio
+  installerIcon: packaging/icons/icon.ico
+  uninstallerIcon: packaging/icons/icon.ico
+portable:
+  artifactName: SCRENNER-Portable-${version}.${ext}
+compression: normal
