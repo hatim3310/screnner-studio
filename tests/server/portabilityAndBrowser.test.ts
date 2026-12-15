@@ -188,8 +188,8 @@ describe('Runtime Portability, startServer & Browser Discovery', () => {
 
     // Tier 4: EdgeCore versioned subdirectories (numeric descending sort)
     const edgeCoreBase = 'C:\\Program Files (x86)\\Microsoft\\EdgeCore';
-    const edgeCoreNew = path.join(edgeCoreBase, '135.0.3179.10', 'msedge.exe');
-    const edgeCoreOld = path.join(edgeCoreBase, '99.0.100.1', 'msedge.exe');
+    const edgeCoreNew = path.win32.join(edgeCoreBase, '135.0.3179.10', 'msedge.exe');
+    const edgeCoreOld = path.win32.join(edgeCoreBase, '99.0.100.1', 'msedge.exe');
     const tier4 = await discoverBrowserExecutable(undefined, {
       platform: 'win32',
       env: { 'ProgramFiles(x86)': 'C:\\Program Files (x86)', ProgramFiles: 'C:\\Program Files' },

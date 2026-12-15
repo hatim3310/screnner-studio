@@ -240,10 +240,10 @@ export async function discoverBrowserExecutable(
     const programFilesX86 = deps.env['ProgramFiles(x86)']?.trim() || 'C:\\Program Files (x86)';
     const programFiles = deps.env.ProgramFiles?.trim() || 'C:\\Program Files';
     const edgeCoreRoots = [
-      path.join(programFilesX86, 'Microsoft', 'EdgeCore'),
-      path.join(programFiles, 'Microsoft', 'EdgeCore'),
-      path.join(programFilesX86, 'EdgeCore'),
-      path.join(programFiles, 'EdgeCore'),
+      path.win32.join(programFilesX86, 'Microsoft', 'EdgeCore'),
+      path.win32.join(programFiles, 'Microsoft', 'EdgeCore'),
+      path.win32.join(programFilesX86, 'EdgeCore'),
+      path.win32.join(programFiles, 'EdgeCore'),
     ];
 
     for (const edgeCoreDir of edgeCoreRoots) {
@@ -252,19 +252,19 @@ export async function discoverBrowserExecutable(
         .filter((d) => /^\d+(\.\d+)*$/.test(d))
         .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
       for (const ver of subdirs) {
-        const candidate = path.join(edgeCoreDir, ver, 'msedge.exe');
+        const candidate = path.win32.join(edgeCoreDir, ver, 'msedge.exe');
         if (deps.fileExists(candidate)) return candidate;
       }
     }
 
     // Tier 5 (Windows): Standard system install paths
-    const localAppData = deps.env.LOCALAPPDATA?.trim() || path.join(deps.homedir(), 'AppData', 'Local');
+    const localAppData = deps.env.LOCALAPPDATA?.trim() || path.win32.join(deps.homedir(), 'AppData', 'Local');
     const winCandidates = [
-      path.join(programFiles, 'Google', 'Chrome', 'Application', 'chrome.exe'),
-      path.join(programFilesX86, 'Google', 'Chrome', 'Application', 'chrome.exe'),
-      path.join(localAppData, 'Google', 'Chrome', 'Application', 'chrome.exe'),
-      path.join(programFilesX86, 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
-      path.join(programFiles, 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+      path.win32.join(programFiles, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+      path.win32.join(programFilesX86, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+      path.win32.join(localAppData, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+      path.win32.join(programFilesX86, 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+      path.win32.join(programFiles, 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
     ];
     for (const candidate of winCandidates) {
       if (deps.fileExists(candidate)) return candidate;

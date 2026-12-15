@@ -27,19 +27,24 @@ export function isMainModule(
   platform: NodeJS.Platform = process.platform,
 ): boolean {
   if (!entryArg) return false;
+  const pathMod = platform === 'win32' ? path.win32 : path.posix;
+  const rawModulePath = fileURLToPath(moduleUrl, { windows: platform === 'win32' });
   try {
-    const modulePath = fs.realpathSync(fileURLToPath(moduleUrl));
-    const entryPath = fs.realpathSync(path.resolve(entryArg));
-    return platform === 'win32'
-      ? modulePath.toLowerCase() === entryPath.toLowerCase()
-      : modulePath === entryPath;
+    if (platform === process.platform) {
+      const modulePath = fs.realpathSync(rawModulePath);
+      const entryPath = fs.realpathSync(pathMod.resolve(entryArg));
+      return platform === 'win32'
+        ? modulePath.toLowerCase() === entryPath.toLowerCase()
+        : modulePath === entryPath;
+    }
   } catch {
-    const modulePath = path.normalize(fileURLToPath(moduleUrl));
-    const entryPath = path.resolve(entryArg);
-    return platform === 'win32'
-      ? modulePath.toLowerCase() === entryPath.toLowerCase()
-      : modulePath === entryPath;
+    // Fall back to lexical normalization below when files do not exist on disk
   }
+  const modulePath = pathMod.normalize(rawModulePath);
+  const entryPath = pathMod.resolve(entryArg);
+  return platform === 'win32'
+    ? modulePath.toLowerCase() === entryPath.toLowerCase()
+    : modulePath === entryPath;
 }
 
 async function main(): Promise<void> {

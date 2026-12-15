@@ -61,7 +61,7 @@ function main() {
 
   runNodeScript(
     electronBuilderCli,
-    ['--config', 'packaging/electron-builder.yml', '--win'],
+    ['--config', 'packaging/electron-builder.yml', '--win', '--publish', 'never'],
     { CSC_IDENTITY_AUTO_DISCOVERY: 'false' },
   );
 
